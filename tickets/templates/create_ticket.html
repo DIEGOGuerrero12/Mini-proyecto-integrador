@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto;">
+    <h2 style="color: #2c3e50; border-bottom: 2px solid #eee; padding-bottom: 10px; margin-bottom: 20px;">Create New Ticket</h2>
+    
+    <div style="background-color: #fdfdfd; padding: 25px; border-radius: 6px; border: 1px solid #eaeaea;">
+        <p style="color: #666; font-size: 0.95em; margin-bottom: 20px;">
+            <i style="color: #27ae60;">✓</i> Input validation enabled (e.g. minimum 5 chars for title).<br>
+            <i style="color: #27ae60;">✓</i> POST request protected by CSRF token.
+        </p>
+        
+        <form method="post">
+            <!-- Operaciones POST protegidas con CSRF -->
+            {% csrf_token %}
+            
+            {% for field in form %}
+                <div class="form-group">
+                    {{ field.label_tag }}
+                    {{ field }}
+                    {% if field.errors %}
+                        <div style="color: #e74c3c; font-size: 0.85em; margin-top: 5px; background: #fdedec; padding: 5px; border-radius: 3px;">
+                            {{ field.errors|join:", " }}
+                        </div>
+                    {% endif %}
+                    {% if field.help_text %}
+                        <div style="color: #7f8c8d; font-size: 0.85em; margin-top: 3px;">{{ field.help_text }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            
+            <div style="margin-top: 30px; display: flex; gap: 15px;">
+                <button type="submit" class="btn" style="flex: 1;">Securely Submit</button>
+                <a href="{% url 'dashboard' %}" class="btn" style="background-color: #95a5a6; flex: 1; text-align: center;">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
